@@ -5,7 +5,7 @@ title: About
 content-type: static
 ---
 
-I was born and raised in Catalonia. In 2020 I finished my BSc in Theoretical Physics at the University of Barcelona, with <a href="{{'/assets/docs/NavarroNuria_TFG.pdf' | relative_url}}" target="_blank">Black Holes in Higher Dimensions</a> as my final thesis, directed by Roberto Emparan. I relocated to study my MSc in Physics at The Hebrew University of Jerusalem, where I <a href="{{'/assets/docs/NavarroNuria_MSc_thesis.pdf' | relative_url}}" target="_blank">researched</a> "The surviving remnants of red giants after a partial tidal disruption event" with Tsvi Piran as my advisor.
+I was born and raised in Catalonia. In 2020 I finished my BSc in Theoretical Physics at the University of Barcelona, with <a href="{{'/assets/docs/NavarroNuria_TFG.pdf' | relative_url}}" target="_blank">Black Holes in Higher Dimensions</a> as my final thesis, directed by prof. Roberto Emparan. I relocated to study my MSc in Physics at The Hebrew University of Jerusalem, where I <a href="{{'/assets/docs/NavarroNuria_MSc_thesis.pdf' | relative_url}}" target="_blank">researched</a> "The surviving remnants of red giants after a partial tidal disruption event" with prof. Tsvi Piran as my advisor.
 
 The topics I find most exciting are General Relativity and Quantum Field Theory and I’m interested in pursuing an academic career in High Energy Physics, in particular String Theory and other quantum gravity theories. Check my <a href="{{'/assets/docs/NuriaNavarro_CV.pdf' | relative_url}}" target="_blank">CV</a>.
 

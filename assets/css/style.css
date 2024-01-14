@@ -603,6 +603,155 @@ hr {
     margin-top: 2rem 0 0 0;
 }
 
+
+.admonition {
+    margin: 1.5625em 0;
+    overflow: hidden;
+    color: #808080;
+    page-break-inside: avoid;
+    background-color: #212121;
+    border-left: 0.3rem solid #fc0;
+    border-radius: 0.1rem;
+}
+.admonition p {
+    padding: 0 1rem;
+}
+.admonition .admonition-title {
+    color: #ddd;
+    background-color: rgba(56, 44, 0, .4);
+    font-weight: 700;
+    line-height: 3rem;
+}
+.admonition-title::before {
+    margin-right: 0.5rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    display: inline-block;
+    content: '';
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-color: #fc0;
+    vertical-align: text-bottom;
+}
+.admonition.note .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/pen-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/pen-solid.svg") no-repeat 50% 50%;
+}
+.admonition.abstract .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/align-left-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/align-left-solid.svg") no-repeat 50% 50%;
+}
+.admonition.info {
+    border-left-color: #00b0ff;
+}
+.admonition.info .admonition-title {
+    background-color: #293d52;
+}
+.admonition.info .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/info-circle-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/info-circle-solid.svg") no-repeat 50% 50%;
+    background-color: #00b0ff;
+}
+.admonition.tip {
+    border-left-color: #ff9100;
+}
+.admonition.tip .admonition-title {
+    background-color: #433a38;
+}
+.admonition.tip .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/fire-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/fire-solid.svg") no-repeat 50% 50%;
+    background-color: #ff9100;
+}
+.admonition.success {
+    border-left-color: #00c953;
+}
+.admonition.success .admonition-title {
+    background-color: #294040;
+}
+.admonition.success .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/check-circle-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/check-circle-solid.svg") no-repeat 50% 50%;
+    background-color: #00c953;
+}
+.admonition.question {
+    border-left-color: #00b8d4;
+}
+.admonition.question .admonition-title {
+    background-color: #293e4e;
+}
+.admonition.question .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/question-circle-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/question-circle-solid.svg") no-repeat 50% 50%;
+    background-color: #00b8d4;
+}
+.admonition.warning {
+    border-left-color: #ff9100;
+}
+.admonition.warning .admonition-title {
+    background-color: #564b3c;
+}
+.admonition.warning .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/exclamation-triangle-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/exclamation-triangle-solid.svg") no-repeat 50% 50%;
+    background-color: #ff9100;
+}
+.admonition.failure {
+    border-left-color: #ff5252;
+}
+.admonition.failure .admonition-title {
+    background-color: #564444;
+}
+.admonition.failure .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/times-circle-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/times-circle-solid.svg") no-repeat 50% 50%;
+    background-color: #ff5252;
+}
+.admonition.danger {
+    border-left-color: #ff1744;
+}
+.admonition.danger .admonition-title {
+    background-color: #563e43;
+}
+.admonition.danger .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/bolt-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/bolt-solid.svg") no-repeat 50% 50%;
+    background-color: #ff1744;
+}
+.admonition.bug {
+    border-left-color: #f50057;
+}
+.admonition.bug .admonition-title {
+    background-color: #553c45;
+}
+.admonition.bug .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/bug-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/bug-solid.svg") no-repeat 50% 50%;
+    background-color: #f50057;
+}
+.admonition.example {
+    border-left-color: #9e9e9e;
+}
+.admonition.example .admonition-title {
+    background-color: #4c4c4c;
+}
+.admonition.example .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/list-ol-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/list-ol-solid.svg") no-repeat 50% 50%;
+    background-color: #9e9e9e;
+}
+.admonition.quote {
+    border-left-color: #9e9e9e;
+}
+.admonition.quote .admonition-title {
+    background-color: #4c4c4c;
+}
+.admonition.quote .admonition-title::before {
+    -webkit-mask: url("/assets/img/icons/quote-right-solid.svg") no-repeat 50% 50%;
+    mask: url("/assets/img/icons/quote-right-solid.svg") no-repeat 50% 50%;
+    background-color: #9e9e9e;
+}
+
 /* Blogposts: Post-heading, Post-subheading, Post-content, Related Posts*/
 
 .site-heading-rtl {
