@@ -60,8 +60,21 @@
     <link href="{{ site.baseurl }}/assets/css/style.css" rel="stylesheet" media="all" class="default" />
     <link href="{{ site.baseurl }}/assets/css/main.css" rel="stylesheet" media="all" class="default" />
     <link href="{{ site.baseurl }}/assets/css/Util.css" rel="stylesheet" media="all" class="default" />
-    <link href="{{ site.baseurl }}/assets/css/vendor/Katex.css" rel="stylesheet" media="all" class="default" />
+    
+    {% if page.katex %}
+    <!-- KaTeX -->
+    <!--link href="{{ site.baseurl }}/assets/css/vendor/Katex.css" rel="stylesheet" media="all" class="default" /-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
 
+    <!-- The loading of KaTeX is deferred to speed up page rendering -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+
+    <!-- To automatically render math in text elements, include the auto-render extension: -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+        onload="renderMathInElement(document.body);"></script>
+    {% endif %}
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <!--[if IE]>
         <link href="/assets/css/ie-target.css" rel="stylesheet" type="text/css"/>
     <![endif]-->
@@ -72,6 +85,11 @@
 <body>
     <main>
     {%- include Nav.html -%}
+    {%- if page.content-type == "post" -%}
+    <div class="progress-bar-container">
+        <div class="progress-bar"></div>
+    </div>
+    {%- endif -%}
     <section class="section">
         <div class="columns is-centered">
 
@@ -143,15 +161,16 @@
                     {%- include Backlinks.html -%}
                     </div>
             </div>
-            <div class="column is-2-widescreen is-2-desktop is-hidden-touch is-multiline" style="position: sticky; top: 0; align-self: flex-start;">
-                <div id="markdown-toc">{% toc %}</div>
+            {%- if page.toc == true -%}
+            <div class="column is-3-widescreen is-3-desktop is-hidden-touch is-multiline" style="position: sticky; top: 0; align-self: flex-start;">
+                <div id="markdown-toc"><details open><summary>Table of contents</summary>{% toc %}</details></div>
             </div>
-            
-             {%- endif -%}
+            {%- endif -%}
+            {%- endif -%}
 
             <!--- Static Page Layout-->
             {%- if page.content-type == "static" -%}
-            <div class="column is-5-widescreen  is-6-desktop is-8-tablet is-10-mobile is-offset-1-mobile">
+            <div class="column is-6-widescreen  is-6-desktop is-8-tablet is-10-mobile is-offset-1-mobile">
                 <h5 class="meta-title"><a href="/">← Home</a></h5>
                 
                 <h1 class="jumbo">{{page.title}}</h1>  
@@ -161,6 +180,25 @@
         </div>
     </section>   
     {%- include Footer.html -%}             
+    <script>
+        // https://github.com/KaTeX/KaTeX/blob/main/docs/autorender.md
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                // customised options
+                // • auto-render specific keys, e.g.:
+                    delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: "\begin{equation}", right: "\end{equation}", display: true},
+                    {left: "\begin{align}", right: "\end{align}", display: true},
+                ],
+                // • rendering keys, e.g.:
+                throwOnError : false
+            });
+        });
+    </script>
+    <!--script src="{{ site.baseurl }}/assets/js/sidenotes.js"></script-->
+
 </main>
 </body>
 </html>

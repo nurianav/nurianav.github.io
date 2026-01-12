@@ -4,8 +4,18 @@ layout: Stylesheet
 @import "fruity.css";
 
 @font-face {
+    font-family: "Garamond";
+    src: url("/assets/css/fonts/EB_Garamond/EBGaramond-Regular.ttf");
+}
+
+@font-face {
+    font-family: "Charter";
+    src: url("/assets/css/fonts/Charter/charter_regular.woff2");
+}
+
+@font-face {
     font-family: "Computer Modern";
-    src: url("/assets/css/fonts/computer-modern/cmunrm.ttf");
+    src: url("/assets/css/fonts/GT-Super-Text-Book.woff2");
     }
 
 @font-face {
@@ -26,7 +36,7 @@ layout: Stylesheet
 
 @font-face {
     font-family: "Computer Modern Sans";
-    src: url("/assets/css/fonts/computer-modern/cmunss.ttf");
+    src: url("/assets/css/fonts/GT-America-Standard-Regular.woff2");
     }
 
 html,
@@ -83,16 +93,16 @@ html[data-theme="dark"] {
 :root {
     --text-xs: clamp(0.70rem, calc(0.79rem + -0.06vw), 0.78rem);
     --text-s: clamp(0.94rem, calc(0.94rem + 0.00vw), 0.94rem);
-    --text-m: clamp(1.25rem, calc(1.11rem + 0.09vw), 1.35rem);
+    --text-m: clamp(1.35rem, calc(1.11rem + 0.09vw), 1.35rem);
     --text-l: clamp(1.45rem, calc(1.30rem + 0.23vw), 1.57rem);
     --text-xl: clamp(1.62rem, calc(1.53rem + 0.43vw), 2.22rem);
     --text-xxl: clamp(1.94rem, calc(1.80rem + 0.73vw), 2.96rem);
-    --text-jumbo: clamp(2.33rem, calc(2.10rem + 1.15vw), 4rem);
+    --text-jumbo: clamp(2.5rem, calc(2.30rem + 1.15vw), 4rem);
     --text-weight-bold: 600;
     --text-weight-normal: 400;
-    --text-leading-wide: 1.6em;
-    --text-leading-normal: 1.4em;
-    --text-leading-narrow: 1.2em;
+    --text-leading-wide: 2em;
+    --text-leading-normal: 1.8em;
+    --text-leading-narrow: 1.4em;
     --padding-normal: 1.2rem;
     --padding-broad: 2rem;
     --padding-thin: 0.8rem;
@@ -102,17 +112,17 @@ html[data-theme="dark"] {
 
 .jumbo {
     font-size: var(--text-jumbo);
-    font-family: 'Computer Modern Sans', sans-serif;
-    font-weight: var(--text-weight-normal);
+    font-family: 'Computer Modern', sans-serif;
+    font-weight: var(--text-weight-bold);
     line-height: var(--text-leading-narrow);
     padding: var(--padding-normal) 0;
 }
 
 h1 {
     font-size: var(--text-xxl);
-    font-family: 'Computer Modern Sans', sans-serif;
-    line-height: var(--text-leading-narrow);
-    font-weight: var(--text-weight-normal);
+    font-family: 'Computer Modern', sans-serif;
+    line-height: var(--text-leading-normal);
+    font-weight: var(--text-weight-bold);
     padding: var(--padding-normal) 0;
 }
 
@@ -128,7 +138,7 @@ h2 {
 
 h3 {
     font-size: var(--text-m);
-    font-family: "Computer Modern Sans Bold", sans-serif;
+    font-family: "Computer Modern Sans", sans-serif;
     line-height: var(--text-leading-normal);
     font-weight: var(--text-weight-normal);
     padding: var(--padding-normal) 1rem;
@@ -136,7 +146,7 @@ h3 {
 
 h4 {
     font-size: var(--text-l);
-    font-family: 'Computer Modern Italic', serif;
+    font-family: 'Computer Modern', serif;
     line-height: var(--text-leading-wide);
     font-weight: var(--text-weight-bold);
     padding: var(--padding-thin) 0;
@@ -210,6 +220,12 @@ i,
     font-family: "Computer Modern Italic";
 }
 
+li {
+    list-style-position: outside;
+    margin-left: 1rem;
+    line-height: var(--text-leading-normal);
+}
+
 /* 03. Layout */
 
 html {
@@ -239,6 +255,29 @@ main {
 }
 
 /* 04. Buttons*/
+
+.progress-bar-container {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    background: var(--color-bg-main);
+    z-index: 999;
+}
+
+.progress-bar {
+    height: 7px;
+    background: var(--color-text-link);
+    animation-name: width;
+
+    /* animation timeline is tied to vertical scroll position */
+    animation-timeline: scroll(y);
+}
+
+@keyframes width {
+    from { width: 0 }
+    to   { width: 100% }
+}
 
 .buttons.for-back-home:not(:last-child) {
     margin-left: 0;
@@ -361,7 +400,7 @@ ul ul {
 .notelist-feed {
     color: var(--color-text-main);
     display: block;
-    padding: 1rem;
+    padding: 0.6rem;
     -webkit-transition: all 0.3s ease-in;
     -moz-transition: all 0.3s ease-in;
     -o-transition: all 0.3s ease-in;
@@ -372,7 +411,7 @@ ul ul {
 .notelist-feed:hover {
     color: var(--color-text-main);
     display: block;
-    padding: 1rem;
+    padding: 0.6rem;
     background-color: var(--color-bg-sub);
     border-radius: 5px;
     box-shadow: 0px 0px 17px 0px rgba(0, 0, 0, 0.133);
@@ -422,6 +461,10 @@ ul ul {
 
 /* 08. Figures, Images, Code, Blockquotes, Tables */
 
+.sidenote p {
+    font-size: var(--text-xs);
+}
+
 .a-break {
     /* Warning: Needed for oldIE support, but words are broken up letter-by-letter */
     -ms-word-break: break-all;
@@ -443,11 +486,11 @@ ul ul {
     content: "";
     position: absolute;
     width: calc(100% + 4px);
-    height: 30%;
-    bottom: 0;
+    height: 25%;
+    bottom: 0.1rem;
     left: -2px;
     z-index: -1;
-    transform: rotate(-2deg);
+    transform: rotate(-1deg);
   }
 
 img {
@@ -477,7 +520,8 @@ figcaption {
 figcaption::before {
     counter-increment: figcounter;
     content: 'Fig. ' counter(figcounter)'. ';
-    font-family: 'Computer Modern Sans Bold';
+    font-family: 'Computer Modern Sans';
+    font-weight: var(--text-weight-bold);
 }
 
 .embed-container {
@@ -603,24 +647,27 @@ hr {
     margin-top: 2rem 0 0 0;
 }
 
+/* 09. Admonitions */
+
 
 .admonition {
     margin: 1.5625em 0;
     overflow: hidden;
-    color: #808080;
+    color: var(--color-text-sub);
     page-break-inside: avoid;
-    background-color: #212121;
-    border-left: 0.3rem solid #fc0;
-    border-radius: 0.1rem;
+    background-color: var(--color-bg-sub);
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    border-radius: 0.5rem;
+    font-family: 'Computer Modern Sans';
 }
 .admonition p {
-    padding: 0 1rem;
+    padding: 1rem 2rem;
 }
 .admonition .admonition-title {
-    color: #ddd;
-    background-color: rgba(56, 44, 0, .4);
-    font-weight: 700;
+    color: var(--color-text-main);
+    font-family: 'Computer Modern Sans';
     line-height: 3rem;
+    margin-bottom: 0;
 }
 .admonition-title::before {
     margin-right: 0.5rem;
@@ -631,7 +678,7 @@ hr {
     -webkit-mask-size: cover;
     mask-size: cover;
     background-color: #fc0;
-    vertical-align: text-bottom;
+    vertical-align: middle;
 }
 .admonition.note .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/pen-solid.svg") no-repeat 50% 50%;
@@ -641,111 +688,111 @@ hr {
     -webkit-mask: url("/assets/img/icons/align-left-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/align-left-solid.svg") no-repeat 50% 50%;
 }
-.admonition.info {
+/**.admonition.info {
     border-left-color: #00b0ff;
 }
 .admonition.info .admonition-title {
     background-color: #293d52;
-}
+}**/
 .admonition.info .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/info-circle-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/info-circle-solid.svg") no-repeat 50% 50%;
     background-color: #00b0ff;
 }
-.admonition.tip {
+/**.admonition.tip {
     border-left-color: #ff9100;
 }
 .admonition.tip .admonition-title {
     background-color: #433a38;
-}
+}**/
 .admonition.tip .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/fire-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/fire-solid.svg") no-repeat 50% 50%;
     background-color: #ff9100;
-}
+}/**
 .admonition.success {
     border-left-color: #00c953;
 }
 .admonition.success .admonition-title {
     background-color: #294040;
-}
+}**/
 .admonition.success .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/check-circle-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/check-circle-solid.svg") no-repeat 50% 50%;
     background-color: #00c953;
-}
+}/**
 .admonition.question {
     border-left-color: #00b8d4;
 }
 .admonition.question .admonition-title {
     background-color: #293e4e;
-}
+}**/
 .admonition.question .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/question-circle-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/question-circle-solid.svg") no-repeat 50% 50%;
     background-color: #00b8d4;
-}
+}/**
 .admonition.warning {
     border-left-color: #ff9100;
 }
 .admonition.warning .admonition-title {
     background-color: #564b3c;
-}
+}**/
 .admonition.warning .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/exclamation-triangle-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/exclamation-triangle-solid.svg") no-repeat 50% 50%;
     background-color: #ff9100;
-}
+}/**
 .admonition.failure {
     border-left-color: #ff5252;
 }
 .admonition.failure .admonition-title {
     background-color: #564444;
-}
+}**/
 .admonition.failure .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/times-circle-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/times-circle-solid.svg") no-repeat 50% 50%;
     background-color: #ff5252;
-}
+}/**
 .admonition.danger {
     border-left-color: #ff1744;
 }
 .admonition.danger .admonition-title {
     background-color: #563e43;
-}
+}**/
 .admonition.danger .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/bolt-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/bolt-solid.svg") no-repeat 50% 50%;
     background-color: #ff1744;
-}
+}/**
 .admonition.bug {
     border-left-color: #f50057;
 }
 .admonition.bug .admonition-title {
     background-color: #553c45;
-}
+}**/
 .admonition.bug .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/bug-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/bug-solid.svg") no-repeat 50% 50%;
     background-color: #f50057;
-}
+}/**
 .admonition.example {
     border-left-color: #9e9e9e;
 }
 .admonition.example .admonition-title {
     background-color: #4c4c4c;
-}
+}**/
 .admonition.example .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/list-ol-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/list-ol-solid.svg") no-repeat 50% 50%;
     background-color: #9e9e9e;
-}
+}/**
 .admonition.quote {
     border-left-color: #9e9e9e;
 }
 .admonition.quote .admonition-title {
     background-color: #4c4c4c;
-}
+}**/
 .admonition.quote .admonition-title::before {
     -webkit-mask: url("/assets/img/icons/quote-right-solid.svg") no-repeat 50% 50%;
     mask: url("/assets/img/icons/quote-right-solid.svg") no-repeat 50% 50%;
@@ -903,19 +950,89 @@ hr {
 }
 
 
-#markdown-toc::before {
-    content: "Table of contents";
-    font-family: "Computer Modern Sans Bold";
+#markdown-toc summary {
+    margin-top: 1rem;
+    margin-left: 1rem;
+    font-family: "Computer Modern Sans";
+    font-weight: var(--text-weight-bold);
     text-align: center;
 }
 
 #markdown-toc {
-    margin-top: 5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    margin-top: 2rem;
     margin-left: 4rem;
     display: inline-block;
-    background: var(--color-bg-main);
     width: 100%;
     font-size: smaller;
+    line-height: var(--text-leading-narrow);
+    background-color: var(--color-bg-main);
+    /*background-color: var(--color-bg-sub);
+    border: 1px solid var(--color-border);
+
+    &:hover {
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;}*/
+}
+@layer setupPage, step2styles, markers;
+
+details {
+  border-radius: 0.5rem;
+  margin: 1rem;
+  transition: 50ms;
+}
+
+summary::before,
+summary::after {
+    transition: 200ms;
+  }
+
+
+@layer markers {
+  summary {
+  position: relative;
+}
+summary::marker {
+  content: none;
+}
+summary::before,
+summary::after {
+  content: '';
+}
+summary::before,
+summary::after {
+    width: .75em;
+    height: 0;
+    border-bottom: 2px solid;
+    position: absolute;
+    top: calc(50% - 1px);
+    right: 0;
+    transform: translateY(-50%);
+  }
+summary::after {
+  transform: rotate(90deg);
+  transform-origin: 50% 50%;
+}
+[open] summary::after {
+  transform: rotate(0deg);
+}
+}
+
+/* styles ported over from the second example */
+@layer step2styles {
+  /*details {
+    background: var(--color-bg-sub);
+  }*/
+  details + details {
+    border-top: none;
+  }
+
+  summary {
+    padding: 1rem 2em 1rem 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
 }
 
 .section-nav {
@@ -940,7 +1057,7 @@ hr {
 .toc-entry.toc-h2 {
     text-transform: uppercase;
     padding-top: 0.5rem;
-    letter-spacing: 1px;
+    letter-spacing: 0px;
     font-family: 'Computer Modern', serif;
   }
 

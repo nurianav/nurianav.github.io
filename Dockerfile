@@ -1,5 +1,5 @@
-#FROM ruby:3.1.1-alpine3.15
-FROM ruby:3.0-alpine3.13
+FROM ruby:3.1.1-alpine3.15
+#FROM ruby:3.0-alpine3.13
 
 USER root
 
@@ -17,6 +17,7 @@ COPY . /usr/src/app
 
 RUN chmod 755 /usr/local/bundle 
 
+RUN bundle update
 #RUN gem install bundler -v $BUNDLER_VERSION
 
 RUN bundle install
