@@ -6,3 +6,14 @@ _notes/.obsidian
 _notes/Public/.obsidian
 _notes/Private
 _notes/template
+
+# Notes and blog: kept locally, never published
+_notes/
+_posts/
+assets/img/posts/
+pages/blog.md
+pages/notes.md
+pages/lists.md
+
+# CV source (contains phone number and personal email)
+assets/docs/CV_Academia/

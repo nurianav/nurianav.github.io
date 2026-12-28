@@ -5,49 +5,17 @@ title: About
 content-type: static
 ---
 
-I am a PhD candidate at King's College London working on flat space holography under the supervision of Dr. Ana-Maria Raclariu.
+I am a PhD candidate in theoretical physics at King's College London, working on flat space holography under the supervision of Dr. Ana-Maria Raclariu. You can read more about my <a href="{{'/research' | relative_url}}">research and publications</a>.
 
-I was born and raised in Catalonia. In 2020 I finished my BSc in Theoretical Physics at the University of Barcelona, with <a href="{{'/assets/docs/NavarroNuria_TFG.pdf' | relative_url}}" target="_blank">Black Holes in Higher Dimensions</a> as my final thesis, directed by prof. Roberto Emparan. I relocated to study my MSc in Physics at The Hebrew University of Jerusalem, where I <a href="{{'/assets/docs/NavarroNuria_MSc_thesis.pdf' | relative_url}}" target="_blank">researched</a> "The surviving remnants of red giants after a partial tidal disruption event" with prof. Tsvi Piran as my advisor. Check my <a href="{{'/assets/docs/NuriaNavarro_CV.pdf' | relative_url}}" target="_blank">CV</a>.
+I hold a BSc in Theoretical Physics from the University of Barcelona, with a <a href="{{'/assets/docs/NavarroNuria_TFG.pdf' | relative_url}}" target="_blank">thesis</a> on black holes in higher dimensions supervised by Prof. Roberto Emparan, and an MSc in Physics from the Hebrew University of Jerusalem, with a <a href="{{'/assets/docs/NavarroNuria_MSc_thesis.pdf' | relative_url}}" target="_blank">thesis</a> on partial tidal disruption events of red giants supervised by Prof. Tsvi Piran. I have also taken courses in the MA in Philosophy for Contemporary Challenges at the Open University of Catalonia.
 
-However, my passion and curiosity goes well beyond physics. I am currently taking some courses in philosophy at the Open University of Catalonia.
+For more details, see my <a href="{{'/assets/docs/NuriaNavarro_CV.pdf' | relative_url}}" target="_blank">CV</a>. Outside of work, I have a range of other <a href="{{'/interests' | relative_url}}">interests and projects</a>.
 
-Check out my <a href="{{'/blog' | relative_url}}">blog</a> to read some of my thoughts and experiences as I navigate life or keep reading about my interests and other projects.
+## Contact
 
-# Interests
-
-## Languages 
-
-I'm a polyglot and a language enthusiast. I could spend hours and hours talking about the relationship between language and culture, the way languages shape our brain, methods for learning... My native tongues are Catalan and Spanish, I'm also fluent in English, Hebrew and Italian, and I can defend myself in Japanese and German.
-
-
-## Music
-
-I've been playing the piano for as long as I can remember. It's one of my favorite ways of unwinding and expressing my feelings. I once recorded myself playing <a href="{{'/post/chopin' | relative_url}}">Chopin</a>.
-I also like dancing and trying different styles. I've taken classes in dancehall, popping, salsa and bachata.
-
-
-## Books
-
-I'm a true bookworm and book hoarder. Check out my <a href="https://www.goodreads.com/user/show/13779947-n-ria" target="_blank">Goodreads</a> or this small list of my [[Favorite books]]. I am also a writer, but that's still a work in progress.
-
-
-## Handcrafting and drawing
-
-I enjoy crocheting, knitting, pottery, bullet journaling, and all sorts of creative stuff. I like to draw realistic portraits with pencil, and I sometimes experiment with watercolor and digital painting.
-
-
-## Yoga and Meditation
-
-I practice Ashtanga Yoga since 2021 and I also practice meditation. I completed two Vipassana 10-day courses.
-
-
-## Activism
-
-I care about my impact on the planet, the animals and the people that surround me, so I try to be mindful about my choices. I am vegan, feminist and I advocate for intersectionality.
-
-
-# Projects 
-
-- I talk about my PhD journey on <a href="https://www.instagram.com/itinolito" target="_blank">my Instagram</a>.
-- My sister Eva and I have a small company dedicated to handcraft shampoo bars using natural ingredients. I am in charge of the graphic side of things, check out our <a href="https://www.navnasoap.com" target="_blank">Website</a>!
-- I once uploaded a <a href="https://www.youtube.com/watch?v=KZBy_5ne1sI" target="_blank">video</a> on Youtube talking about Melanie Joy's concept of carnism.
+- Email: nuria.navarro_navarro [at] kcl [dot] ac [dot] uk
+- <a href="https://inspirehep.net/authors/2894147" target="_blank">INSPIRE</a>
+- <a href="https://scholar.google.com/citations?user=RamL3gQAAAAJ" target="_blank">Google Scholar</a>
+- <a href="https://orcid.org/0009-0003-0566-3401" target="_blank">ORCID</a>
+- <a href="https://github.com/nurianav" target="_blank">GitHub</a>
+- <a href="https://www.linkedin.com/in/nurianav" target="_blank">LinkedIn</a>
