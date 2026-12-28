@@ -9,7 +9,7 @@ I am a PhD candidate in theoretical physics at King's College London, working on
 
 I hold a BSc in Theoretical Physics from the University of Barcelona, with a <a href="{{'/assets/docs/NavarroNuria_TFG.pdf' | relative_url}}" target="_blank">thesis</a> on black holes in higher dimensions supervised by Prof. Roberto Emparan, and an MSc in Physics from the Hebrew University of Jerusalem, with a <a href="{{'/assets/docs/NavarroNuria_MSc_thesis.pdf' | relative_url}}" target="_blank">thesis</a> on partial tidal disruption events of red giants supervised by Prof. Tsvi Piran. I have also taken courses in the MA in Philosophy for Contemporary Challenges at the Open University of Catalonia.
 
-For more details, see my <a href="{{'/assets/docs/NuriaNavarro_CV.pdf' | relative_url}}" target="_blank">CV</a>. Outside of work, I have a range of other <a href="{{'/interests' | relative_url}}">interests and projects</a>.
+For more details, see my <a href="{{'/assets/docs/NuriaNavarro_CV.pdf' | relative_url}}" target="_blank">CV</a>.
 
 ## Contact
 
