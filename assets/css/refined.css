@@ -1,0 +1,124 @@
+/* Refined look: loaded last, on top of style.css / main.css.
+   Serif (body, titles) + sans (labels, menu, details). No bold serif. */
+
+:root {
+    --serif: 'Computer Modern', Georgia, serif;
+    --sans: 'Computer Modern Sans', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --measure: 40rem;          /* text column width */
+    --rule: rgba(128, 128, 128, 0.28);
+}
+
+/* The fonts only have a regular weight: never let the browser fake a bold */
+html { font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5, h6, .jumbo, b, strong { font-weight: 400; }
+b, strong { font-family: var(--sans); font-size: 0.94em; }
+
+/* Softer secondary text in dark mode */
+html[data-theme="dark"] { --color-text-sub: #B4B4BA; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --color-text-sub: #B4B4BA; } }
+
+body { margin: 0; }  /* removes a stray 8px scroll */
+
+/* Text */
+.content { max-width: var(--measure); }
+.content p, .content li { font-size: 1.15rem; line-height: 1.65; text-align: left; }
+h1.jumbo { font-size: 2.4rem; line-height: 1.2; padding: 1rem 0 1.75rem; letter-spacing: -0.01em; }
+.content h2 {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--color-text-sub);
+    line-height: 1.4;
+    padding: 0;
+    margin: 2.75rem 0 1rem;
+}
+.content h2:first-child { margin-top: 0; }
+
+/* Links: no icon after external links */
+a[href^="http"] { background-image: none; padding-right: 0; }
+.content a::after, .home-sub-text a::after { height: 1px; }
+
+/* Menu */
+.navbar .navbar-item { font-family: var(--sans); font-size: 1rem; }
+.navbar .navbar-item h6 { font-size: 1rem; padding: 0; }
+
+#theme-toggle-img, #theme-toggle-img--mobile { width: 1.2rem; height: 1.2rem; }
+
+/* Home */
+/* --home-top is the space above the block (menu etc.); removing it twice centres the text in the window */
+.home-intro {
+    --home-top: 5.55rem;
+    margin-top: 0;
+    min-height: calc(100vh - 2 * var(--home-top));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.home-intro .jumbo { font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1.15; padding: 0; letter-spacing: -0.015em; }
+.home-sub-text { font-size: 1.35rem; line-height: 1.6; padding-top: 1.25rem; }
+
+/* Lists: no bullets */
+.content ul { list-style: none; margin: 0; padding: 0; }
+.content ul li { margin: 0; padding: 0.2rem 0; }
+
+/* Contact */
+.content p.contact { font-family: var(--sans); font-size: 1rem; line-height: 2; }
+
+/* Publications */
+.content ul.pubs li { padding: 1.35rem 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 4.5rem 1fr; }
+.content ul.pubs li:last-child { border-bottom: 1px solid var(--rule); }
+.pub-year, .pub-meta { font-family: var(--sans); font-size: 0.92rem; line-height: 1.6; color: var(--color-text-sub); }
+.pub-year { padding-top: 0.2rem; }
+.pub-title { font-size: 1.2rem; line-height: 1.45; }
+.pub-meta { display: block; margin-top: 0.35rem; }
+.content .pub-title a { color: var(--color-text-main); display: inline; }
+.content .pub-title a::after { display: none; }
+.content .pub-title:hover a, .content .pub-title a:focus-visible { color: var(--color-text-link); }
+
+/* Hover preview */
+.preview { position: relative; }
+.preview-card {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.6rem);
+    width: min(30rem, 80vw);
+    padding: 1rem 1.2rem;
+    background: var(--color-bg-sub);
+    color: var(--color-text-main);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    pointer-events: none;
+}
+.preview:hover .preview-card, .preview:focus-within .preview-card { opacity: 1; visibility: visible; transform: none; transition-delay: .15s; }
+.preview-card span { display: block; }
+.preview-card span + span { margin-top: 0.5rem; }
+
+/* Laptop and wider: show the preview to the right of the text column */
+@media screen and (min-width: 1200px) {
+    .content ul.pubs li, .content p.has-preview { position: relative; }
+    .preview { position: static; }
+    .preview-card {
+        left: calc(100% + 1.75rem);
+        top: 0;
+        width: min(21rem, calc(25vw - 3.5rem));
+        transform: translateX(-6px);
+    }
+    .content ul.pubs .preview-card { top: 1.35rem; }
+}
+
+/* Footer */
+#copyright-notice { font-family: var(--sans); font-size: 0.75rem; color: var(--color-text-sub); }
+
+@media (hover: none) { .preview-card { display: none; } }
+@media screen and (max-width: 600px) {
+    .content ul.pubs li { grid-template-columns: 1fr; }
+    h1.jumbo { font-size: 2.1rem; }
+}
